@@ -1,0 +1,63 @@
+/* Paleta inspirada en el jean: índigo de tela + hilo dorado de costura */
+:root {
+  --denim: #244a72;
+  --denim-oscuro: #12263d;
+  --denim-medio: #356b9e;
+  --hilo: #d99a28;
+  --hilo-suave: #fbf2df;
+  --fondo: #f4f6f8;
+  --superficie: #ffffff;
+  --tinta: #18212f;
+  --tinta-suave: #566274;
+  --linea: #e2e7ed;
+  --ok: #1f6f52;
+  --ok-fondo: #dff2ea;
+  --alerta: #a8412f;
+  --alerta-fondo: #f8e3de;
+  --info-fondo: #e3ecf8;
+
+  --fuente-titulo: "Inter", "Segoe UI", system-ui, sans-serif;
+  --fuente: "Inter", "Segoe UI", system-ui, sans-serif;
+  --fuente-codigo: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: var(--fuente);
+  background: radial-gradient(ellipse at 78% -12%, rgba(220, 231, 242, .62), transparent 34%), var(--fondo);
+  color: var(--tinta);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--fuente-titulo); line-height: 1.15; letter-spacing: -0.01em; }
+h1 { font-size: 1.9rem; font-weight: 700; }
+h2 { font-size: 1.2rem; font-weight: 700; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled, input:disabled, select:disabled { cursor: not-allowed; opacity: 0.6; }
+
+input, select, textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid #b9c3d1;
+  border-radius: 6px;
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--denim-medio);
+  outline: 3px solid rgba(233, 168, 32, 0.45);
+  outline-offset: 0;
+}
+input[type="checkbox"] { width: auto; min-height: 0; }
+:focus-visible { outline: 3px solid var(--hilo); outline-offset: 2px; }
+
+table { border-collapse: collapse; width: 100%; }
+small { font-size: 0.8rem; color: var(--tinta-suave); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

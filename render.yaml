@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: sistema-fardos-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm run migration:run:prod && npm run start:prod
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: MIGRATION_DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: HCAPTCHA_SECRET_KEY
+        sync: false
+      - key: HCAPTCHA_SITE_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAILJS_SERVICE_ID
+        sync: false
+      - key: EMAILJS_TEMPLATE_ID
+        sync: false
+      - key: EMAILJS_PUBLIC_KEY
+        sync: false
+      - key: EMAILJS_PRIVATE_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: PASSWORD_RESET_BASE_URL
+        sync: false
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+

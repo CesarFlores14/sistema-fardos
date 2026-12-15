@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sistema-fardos-api
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - api.REEMPLAZAR_DOMINIO
+      secretName: sistema-fardos-api-tls
+  rules:
+    - host: api.REEMPLAZAR_DOMINIO
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: sistema-fardos-api
+                port:
+                  number: 80
+

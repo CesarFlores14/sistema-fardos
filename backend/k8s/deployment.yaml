@@ -1,0 +1,133 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sistema-fardos-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sistema-fardos-api
+  template:
+    metadata:
+      labels:
+        app: sistema-fardos-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/REEMPLAZAR_USUARIO/sistema-fardos-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: PORT
+              value: "3000"
+            - name: TRUST_PROXY_HOPS
+              value: "1"
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: sistema-fardos-secrets
+                  key: database-url
+            - name: MIGRATION_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: sistema-fardos-secrets
+                  key: migration-database-url
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: sistema-fardos-secrets
+                  key: jwt-secret
+            - name: HCAPTCHA_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: sistema-fardos-secrets
+                  key: hcaptcha-secret-key
+            - name: HCAPTCHA_SITE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: sistema-fardos-secrets
+                  key: hcaptcha-site-key
+            - name: RESEND_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: sistema-fardos-secrets
+                  key: resend-api-key
+            - name: EMAILJS_SERVICE_ID
+              valueFrom:
+                secretKeyRef:
+                  name: sistema-fardos-secrets
+                  key: emailjs-service-id
+            - name: EMAILJS_TEMPLATE_ID
+              valueFrom:
+                secretKeyRef:
+                  name: sistema-fardos-secrets
+                  key: emailjs-template-id
+            - name: EMAILJS_PUBLIC_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: sistema-fardos-secrets
+                  key: emailjs-public-key
+            - name: EMAILJS_PRIVATE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: sistema-fardos-secrets
+                  key: emailjs-private-key
+            - name: MAIL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: sistema-fardos-secrets
+                  key: mail-password
+            - name: FRONTEND_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: sistema-fardos-config
+                  key: frontend-url
+            - name: PASSWORD_RESET_BASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: sistema-fardos-config
+                  key: password-reset-base-url
+            - name: MAIL_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: sistema-fardos-config
+                  key: mail-host
+            - name: MAIL_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: sistema-fardos-config
+                  key: mail-port
+            - name: MAIL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: sistema-fardos-secrets
+                  key: mail-user
+            - name: MAIL_FROM
+              valueFrom:
+                configMapKeyRef:
+                  name: sistema-fardos-config
+                  key: mail-from
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+

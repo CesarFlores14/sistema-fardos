@@ -1,0 +1,21 @@
+/* Estilos para "Exportar a PDF": el navegador imprime solo el reporte. */
+.solo-imprimir { display: none; }
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; color: #000; }
+  .barra-lateral, .barra-superior, .franja-demo, .no-imprimir, .toast, .velo { display: none !important; }
+  .app { display: block; }
+  .pagina { padding: 0; max-width: none; gap: 12px; }
+  .solo-imprimir { display: block; }
+  .encabezado-reporte { border-bottom: 2px solid #1f3d63; padding-bottom: 8px; }
+  .encabezado-reporte h1 { font-size: 1.4rem; }
+  .encabezado-pagina { display: none; }
+  .tabla-scroll { border: 0; overflow: visible; }
+  table { font-size: 11px; }
+  th, td { padding: 5px 8px; white-space: normal; }
+  thead th, tfoot td { background: #e7edf5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .franja { border-color: #999; }
+  .etiqueta-fardo { border: 0; background: none; padding: 0; }
+  .etiqueta-fardo::before { display: none; }
+}

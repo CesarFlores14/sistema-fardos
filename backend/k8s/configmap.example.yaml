@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sistema-fardos-config
+data:
+  frontend-url: https://REEMPLAZAR_DOMINIO_VERCEL
+  mail-host: REEMPLAZAR_HOST_SMTP
+  mail-port: "587"
+  mail-user: REEMPLAZAR_USUARIO_SMTP
+  mail-from: "Sistema de Fardos <no-reply@example.com>"
+  password-reset-base-url: https://REEMPLAZAR_DOMINIO_VERCEL/restablecer-contrasena
+
