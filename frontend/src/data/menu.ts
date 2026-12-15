@@ -30,4 +30,3 @@ export function puedeVer(pagina: Pagina, rol: Rol): boolean {
   const item = MENU.find((m) => m.id === pagina);
   return item !== undefined && item.roles.includes(rol);
 }
-

@@ -17,4 +17,3 @@ export default function EncabezadoPagina({ titulo, descripcion, children }: Prop
     </div>
   );
 }
-

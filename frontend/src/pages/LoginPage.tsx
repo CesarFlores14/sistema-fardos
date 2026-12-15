@@ -7,7 +7,7 @@ declare global { interface Window { hcaptcha?: { render: (el: HTMLElement, opts:
 interface Props { onIngresar: (datos: { usuarioOCorreo: string; contrasena: string; captchaToken: string }) => Promise<void>; avisar: Avisar; modoNocturno: boolean; onAlternarTema: () => void }
 // The sitekey is public by design; keep a fallback so Vercel can render hCaptcha
 // even when VITE_HCAPTCHA_SITE_KEY has not yet been added to the project settings.
-const siteKey = import.meta.env.VITE_HCAPTCHA_SITE_KEY || "2c4a8590-7588-438a-a11a-3d748a56bc0e";
+const siteKey = import.meta.env.VITE_HCAPTCHA_SITE_KEY || "77be2cbe-fed4-47a2-9ea8-5ace2356b492";
 
 export default function LoginPage({ onIngresar, avisar, modoNocturno, onAlternarTema }: Props) {
   const [identificador, setIdentificador] = useState(""); const [contrasena, setContrasena] = useState("");

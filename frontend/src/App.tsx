@@ -93,4 +93,3 @@ function mergeVentas(fardos: Fardo[], ventas: Fardo[]) {
   const byId = new Map(ventas.map((f) => [f.id, f]));
   return fardos.map((f) => byId.get(f.id) ?? f);
 }
-

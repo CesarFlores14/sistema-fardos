@@ -14,4 +14,3 @@ export default new DataSource({
   synchronize: false,
   ssl: url.includes('sslmode=require') ? { rejectUnauthorized: false } : false,
 });
-

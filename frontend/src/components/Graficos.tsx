@@ -79,4 +79,3 @@ export function Dona({ datos }: { datos: DatoGrafico[] }) {
     </div>
   );
 }
-

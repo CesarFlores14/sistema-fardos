@@ -129,4 +129,3 @@ export default function CategoriasPage({ datos, avisar }: PropsPagina) {
     </>
   );
 }
-

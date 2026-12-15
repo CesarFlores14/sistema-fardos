@@ -13,4 +13,3 @@ import { InventoryModule } from '../inventory/inventory.module';
   controllers: [HealthController],
 })
 export class AppModule {}
-

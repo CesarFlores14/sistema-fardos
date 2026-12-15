@@ -44,4 +44,3 @@ export class AuthController {
   @Patch('users/:id/activar') @UseGuards(JwtAuthGuard, RolesGuard) @Roles('administrador') @ApiBearerAuth()
   reactivateUser(@Param('id', ParseIntPipe) id: number, @CurrentUser() actor: UserContext) { return this.auth.cambiarEstadoUsuario(id, true, actor); }
 }
-

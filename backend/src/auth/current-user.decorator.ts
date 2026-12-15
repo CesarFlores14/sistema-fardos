@@ -5,4 +5,3 @@ export interface UserContext { id: number; nombre: string; usuario: string; corr
 export const CurrentUser = createParamDecorator((_data: unknown, context: ExecutionContext): UserContext => {
   return context.switchToHttp().getRequest().user as UserContext;
 });
-

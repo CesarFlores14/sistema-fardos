@@ -102,7 +102,7 @@ export class InventoryService {
         .leftJoinAndSelect('fardo.categoria', 'categoria')
         .leftJoinAndSelect('fardo.deposito', 'deposito')
         .where('fardo.id = :id', { id: dto.fardoId })
-        .setLock('pessimistic_write').getOne();
+        .setLock('pessimistic_write', undefined, ['fardo']).getOne();
       if (!fardo || !fardo.activo) throw new NotFoundException('No se encontró el fardo activo.');
       if (fardo.estado !== EstadoFardo.DISPONIBLE) throw new BadRequestException('Este fardo ya fue vendido.');
       if (dto.fecha < fardo.fechaCompra) throw new BadRequestException('La fecha de venta no puede ser anterior a la compra.');
@@ -127,7 +127,7 @@ export class InventoryService {
       const fardo = await bundles.createQueryBuilder('fardo').leftJoinAndSelect('fardo.categoria', 'categoria')
         .leftJoinAndSelect('fardo.deposito', 'origen')
         .where('fardo.id = :id AND fardo.activo = true', { id: dto.fardoId })
-        .setLock('pessimistic_write').getOne();
+        .setLock('pessimistic_write', undefined, ['fardo']).getOne();
       if (!fardo) throw new NotFoundException('No se encontró el fardo activo.');
       if (fardo.estado !== EstadoFardo.DISPONIBLE) throw new BadRequestException('Solo se pueden transferir fardos disponibles.');
       const destino = await manager.getRepository(Deposito).findOneBy({ id: dto.depositoDestinoId, activo: true });
@@ -257,4 +257,3 @@ export class InventoryService {
     return months;
   }
 }
-

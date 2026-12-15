@@ -15,4 +15,3 @@ export function typeOrmOptions(): TypeOrmModuleOptions {
     ssl: url.includes('sslmode=require') ? { rejectUnauthorized: false } : false,
   };
 }
-

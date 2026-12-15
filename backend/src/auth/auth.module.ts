@@ -13,15 +13,20 @@ import { RolesGuard } from './roles.guard';
     TypeOrmModule.forFeature([Usuario, Acceso, RestablecimientoContrasena]),
     JwtModule.registerAsync({
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        secret: config.getOrThrow<string>('JWT_SECRET'),
-        signOptions: { expiresIn: config.get<number>('JWT_EXPIRES_SECONDS', 900) },
-      }),
+      useFactory: (config: ConfigService) => {
+        const expiresIn = Number(config.get('JWT_EXPIRES_SECONDS') ?? 900);
+        if (!Number.isFinite(expiresIn) || expiresIn <= 0) {
+          throw new Error('JWT_EXPIRES_SECONDS debe ser un número positivo de segundos.');
+        }
+        return {
+          secret: config.getOrThrow<string>('JWT_SECRET'),
+          signOptions: { expiresIn },
+        };
+      },
     }),
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtAuthGuard, RolesGuard],
-  exports: [JwtAuthGuard, RolesGuard],
+  exports: [JwtAuthGuard, RolesGuard, JwtModule],
 })
 export class AuthModule {}
-

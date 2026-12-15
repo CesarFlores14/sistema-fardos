@@ -118,4 +118,3 @@ export class RestablecimientoContrasena {
 }
 
 export const ENTITIES = [Usuario, Categoria, Deposito, Compra, Fardo, Movimiento, Acceso, RestablecimientoContrasena];
-

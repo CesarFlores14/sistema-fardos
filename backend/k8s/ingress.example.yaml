@@ -21,4 +21,3 @@ spec:
                 name: sistema-fardos-api
                 port:
                   number: 80
-

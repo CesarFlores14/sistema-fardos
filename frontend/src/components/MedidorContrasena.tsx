@@ -19,4 +19,3 @@ export default function MedidorContrasena({ clave }: { clave: string }) {
     </div>
   );
 }
-

@@ -55,4 +55,3 @@ export class InventoryController {
   @Get('estadisticas/ventas-mensuales')
   monthlySales(@Query('meses') months?: string) { return this.inventory.ventasMensuales(Number(months ?? 6)); }
 }
-

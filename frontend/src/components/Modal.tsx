@@ -33,4 +33,3 @@ export default function Modal({ titulo, onCerrar, children, className = "" }: Pr
     </div>
   );
 }
-

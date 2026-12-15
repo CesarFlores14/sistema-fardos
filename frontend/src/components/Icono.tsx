@@ -31,4 +31,3 @@ export default function Icono({ nombre, tamano = 18 }: { nombre: NombreIcono; ta
     </svg>
   );
 }
-

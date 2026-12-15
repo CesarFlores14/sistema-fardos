@@ -10,4 +10,3 @@ services:
       PORT: 3000
       FRONTEND_URL: http://localhost:5173
     restart: unless-stopped
-

@@ -76,4 +76,3 @@ export class InitialSchema1797289592005 implements MigrationInterface {
     }
 
 }
-

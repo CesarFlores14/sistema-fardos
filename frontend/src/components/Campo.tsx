@@ -18,4 +18,3 @@ export default function Campo({ etiqueta, error, ayuda, children }: Props) {
     </label>
   );
 }
-

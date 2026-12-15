@@ -9,7 +9,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: migrate
-          image: ghcr.io/REEMPLAZAR_USUARIO/sistema-fardos-api:latest
+          image: ghcr.io/cesarflores14/sistema-fardos-api:latest
           command: ["npm", "run", "migration:run:prod"]
           env:
             - name: NODE_ENV
@@ -19,4 +19,3 @@ spec:
                 secretKeyRef:
                   name: sistema-fardos-secrets
                   key: migration-database-url
-

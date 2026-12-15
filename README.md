@@ -16,7 +16,7 @@ El navegador sirve React desde Vercel y llama a NestJS en Render; NestJS se cone
 2. En `backend/`, ejecuta `npm ci`, luego `npm run migration:run` y `npm run start:dev`.
 3. En `frontend/`, copia `.env.example` a `.env.local`, ejecuta `npm ci` y `npm run dev`.
 4. Configura hCaptcha (clave pública en `frontend/.env.local`, clave secreta solo en `backend/.env`).
-5. Crea el administrador con `BOOTSTRAP_ADMIN_EMAIL` y una contraseña fuerte en `backend/.env`, y ejecuta `npm run seed:admin` una sola vez.
+5. Define `BOOTSTRAP_ADMIN_EMAIL` y una contraseña fuerte en `backend/.env`, y ejecuta `npm run seed:local` una sola vez. Crea el administrador y el empleado local de prueba `empleado` (`empleado@example.com`) con esa misma contraseña.
 
 Swagger: `http://localhost:3000/api/docs`. Estado de API y Neon: `http://localhost:3000/api/health`.
 
@@ -28,11 +28,11 @@ Usa una rama separada para desarrollo y otra para producción. `DATABASE_URL` de
 
 ### Render
 
-`render.yaml` prepara el servicio NestJS desde `backend/`. En el asistente de Render, define las variables privadas que aparecen como `sync: false`; `FRONTEND_URL` debe ser el dominio final de Vercel. Configura `BOOTSTRAP_ADMIN_PASSWORD` con una contraseña fuerte para crear el administrador `cesarflorescorreo@gmail.com`. El comando de inicio aplica las migraciones pendientes y crea el administrador una sola vez antes de abrir la API (útil en el plan gratuito, donde el pre-deploy command no está disponible).
+`render.yaml` define el servicio NestJS desde `backend/`. En Render, crea un Blueprint desde este repositorio y define las variables que aparecen como `sync: false`. `FRONTEND_URL` debe ser el dominio final de Vercel y `DATABASE_URL`/`MIGRATION_DATABASE_URL` deben apuntar a la base de producción de Neon. Usa una contraseña de administrador fuerte. El servicio aplica las migraciones y crea el administrador al iniciar.
 
 ### Vercel
 
-Importa el repositorio y elige `frontend` como directorio raíz. Comando de build: `npm run build`; salida: `dist`. Variables públicas requeridas: `VITE_API_URL=https://<servicio-render>/api` y `VITE_HCAPTCHA_SITE_KEY=<clave-pública>`. `frontend/vercel.json` activa el fallback de rutas de React.
+En Vercel importa `CesarFlores14/sistema-fardos` y selecciona `frontend` como directorio raíz. Comando de build: `npm run build`; salida: `dist`. Variables públicas: `VITE_API_URL=https://<servicio-render>/api` y `VITE_HCAPTCHA_SITE_KEY=<clave-pública>`. `frontend/vercel.json` activa el fallback de rutas de React. El repositorio `sistema-fardos-web` creado por Vercel solo contiene un commit inicial; no es el repositorio fuente del proyecto.
 
 ### Correo de recuperación con Gmail
 
@@ -50,9 +50,27 @@ En EmailJS conecta Gmail en **Email Services**, crea una plantilla y usa estos c
 
 ## Docker y Kubernetes
 
-- Docker: `cd backend` y `docker compose up --build`; el archivo usa las variables de `backend/.env`.
-- Kubernetes: manifiestos en `backend/k8s/`. Antes de aplicar, reemplaza la imagen y crea `sistema-fardos-secrets` con `database-url`, `migration-database-url`, `jwt-secret`, claves de hCaptcha y los datos EmailJS (o las claves de otro proveedor de correo). Ajusta el ConfigMap y `ingress.example.yaml` para dominio y enlace de recuperación; ejecuta `job-migrate.yaml` una vez antes de desplegar el API.
+Docker empaqueta la API NestJS en `backend/Dockerfile`. Desde `backend/`, ejecuta `docker compose up --build`; configura `backend/.env` previamente y comprueba `http://localhost:3000/api/health`. El proceso de base de datos usa Neon, no una base local dentro del contenedor.
 
-## Requisitos pendientes de cuentas externas
+El workflow `.github/workflows/publish-api-image.yml` construye la imagen del backend y la publica en GitHub Container Registry al actualizar `main`. En el primer uso, cambia la visibilidad del paquete `sistema-fardos-api` a público en GitHub → Packages para permitir descargas sin credenciales.
 
-Para habilitar el inicio real hace falta crear un sitio hCaptcha y configurar su clave pública y secreta. Para correo en Render gratis, conecta Gmail en EmailJS y configura una plantilla y sus claves; Render bloquea SMTP saliente en puertos 25, 465 y 587. Para publicar se necesitan cuentas de GitHub, Render y Vercel y sus variables de entorno.
+Los manifiestos de ejemplo están en `backend/k8s/`. Con un clúster Kubernetes y `kubectl` configurados, crea un Secret con las mismas claves del archivo `backend/.env.example` que usa la API (sin `NODE_ENV`, `PORT` ni variables de administrador), ajusta el ConfigMap y dominio en `backend/k8s/`, ejecuta el Job de migración y luego aplica Deployment y Service. El clúster necesita salida HTTPS hacia Neon, hCaptcha y EmailJS.
+
+## Publicación actual
+
+- Repositorio de código: <https://github.com/CesarFlores14/sistema-fardos>.
+- Frontend Vercel: <https://sistema-fardos-web.vercel.app/>.
+- API: al crear el servicio Render desde el Blueprint, su URL será la variable `VITE_API_URL` de Vercel más `/api`.
+# Sistema de Fardos
+
+## Ejecutar localmente desde VS Code
+
+1. Abre esta carpeta en VS Code y confirma que las dependencias estén instaladas en `backend` y `frontend` (`npm ci` en cada carpeta, una sola vez).
+2. Para que hCaptcha funcione en desarrollo, agrega `127.0.0.1 fardos.test` al archivo de hosts de Windows (`C:\Windows\System32\drivers\etc\hosts`, editándolo como administrador) y agrega `fardos.test` a los dominios permitidos de la sitekey en el panel de hCaptcha.
+3. En **Terminal → Run Task...**, ejecuta `Fardos: backend (3000)` y `Fardos: frontend (5173)`. VS Code mantiene cada proceso en una terminal separada.
+4. Abre <http://fardos.test:5173/>. El backend debe responder en <http://fardos.test:3000/api/health>.
+5. Para detenerlos, usa `Ctrl+C` en cada terminal. No inicies una segunda copia mientras la primera siga ejecutándose: solo puede existir un servidor por puerto.
+
+Si aparece `EADDRINUSE`, revisa y detén la terminal anterior que ocupa ese puerto, luego vuelve a ejecutar la tarea correspondiente. La tarea del frontend usa `--strictPort` para que Vite no cambie silenciosamente a otro puerto.
+
+Las cuentas locales de prueba se pueden restablecer desde `backend` con `npm run seed:local`, después de configurar `backend/.env`. Este comando está restringido a desarrollo; restablece la contraseña configurada allí y limpia los bloqueos temporales de las cuentas `admin` y `empleado`.

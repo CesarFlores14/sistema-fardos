@@ -36,4 +36,3 @@ seedAdmin().catch((error) => {
   console.error(error instanceof Error ? error.message : 'No se pudo crear el administrador inicial.');
   process.exitCode = 1;
 });
-

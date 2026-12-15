@@ -7,7 +7,7 @@ API NestJS + TypeORM + PostgreSQL/Neon. La sincronización automática del esque
 1. Copia `.env.example` a `.env` y configura la URL pooled de Neon como `DATABASE_URL`, y la URL directa como `MIGRATION_DATABASE_URL`.
 2. Ejecuta `npm ci`.
 3. Ejecuta `npm run migration:run` para aplicar las migraciones en la rama de desarrollo.
-4. Define `BOOTSTRAP_ADMIN_EMAIL` y `BOOTSTRAP_ADMIN_PASSWORD`; luego ejecuta `npm run seed:admin` una vez. La contraseña requiere 12 caracteres, mayúscula, minúscula, número y símbolo.
+4. Define `BOOTSTRAP_ADMIN_EMAIL` y una contraseña fuerte en `BOOTSTRAP_ADMIN_PASSWORD`; ejecuta `npm run seed:local` para crear el administrador y un empleado de prueba, ambos con esa contraseña. Solo funciona con `NODE_ENV=development`. El usuario de prueba es `empleado` / `empleado@example.com`.
 5. Ejecuta `npm run start:dev`.
 
 Swagger: `/api/docs`. Estado: `/api/health`.
@@ -25,4 +25,3 @@ Las claves hCaptcha y de EmailJS solo van en variables privadas del backend. Par
 - `/api/accesos`: bitácora para administradores.
 
 Revisa la especificación completa en Swagger. El comando de inicio de Render aplica las migraciones pendientes antes de arrancar la API mediante el `render.yaml` de la raíz del repositorio.
-

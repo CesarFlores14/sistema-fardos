@@ -13,6 +13,7 @@
     "migration:run:prod": "typeorm migration:run -d dist/database/data-source.js",
     "migration:revert": "typeorm-ts-node-commonjs migration:revert -d src/database/data-source.ts",
     "seed:admin": "ts-node -r dotenv/config src/seeds/admin.seed.ts",
+    "seed:local": "ts-node -r dotenv/config src/seeds/local-users.seed.ts",
     "seed:admin:prod": "node dist/seeds/admin.seed.js"
   },
   "engines": {

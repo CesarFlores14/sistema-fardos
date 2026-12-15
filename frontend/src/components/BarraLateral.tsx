@@ -66,4 +66,3 @@ export default function BarraLateral({ paginaActual, usuario, abierta, onNavegar
     </>
   );
 }
-

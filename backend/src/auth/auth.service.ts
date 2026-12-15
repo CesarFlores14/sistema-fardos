@@ -145,7 +145,9 @@ export class AuthService {
           body: JSON.stringify({
             service_id: emailJsService, template_id: emailJsTemplate, user_id: emailJsPublicKey,
             accessToken: emailJsPrivateKey,
-            template_params: { to_email: user.correo, to_name: user.nombre, reset_link: link, app_name: 'Sistema de Fardos' },
+            // The EmailJS template's recipient field is named `email`.
+            // Keep `to_email` as an alias for templates created from the earlier setup guide.
+            template_params: { email: user.correo, to_email: user.correo, to_name: user.nombre, reset_link: link, app_name: 'Sistema de Fardos' },
           }), signal: AbortSignal.timeout(10_000),
         });
         if (!response.ok) this.logger.error(`EmailJS rechazó el correo de recuperación (HTTP ${response.status}).`);
@@ -237,4 +239,3 @@ export class AuthService {
     return { id: user.id, nombre: user.nombre, usuario: user.usuario, correo: user.correo, rol: user.rol, activo: user.activo };
   }
 }
-

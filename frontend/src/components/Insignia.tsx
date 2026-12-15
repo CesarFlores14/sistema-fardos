@@ -8,4 +8,3 @@ interface Props {
 export default function Insignia({ tipo, children }: Props) {
   return <span className={`insignia insignia-${tipo}`}>{children}</span>;
 }
-

@@ -14,4 +14,3 @@ export class HealthController {
     return { status: 'ok', database: 'connected', timestamp: new Date().toISOString() };
   }
 }
-

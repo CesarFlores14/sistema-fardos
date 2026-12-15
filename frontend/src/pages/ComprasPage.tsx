@@ -105,4 +105,3 @@ export default function ComprasPage({ datos, avisar }: PropsPagina) {
     </>
   );
 }
-

@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: ghcr.io/REEMPLAZAR_USUARIO/sistema-fardos-api:latest
+          image: ghcr.io/cesarflores14/sistema-fardos-api:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -46,16 +46,6 @@ spec:
                 secretKeyRef:
                   name: sistema-fardos-secrets
                   key: hcaptcha-secret-key
-            - name: HCAPTCHA_SITE_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: sistema-fardos-secrets
-                  key: hcaptcha-site-key
-            - name: RESEND_API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: sistema-fardos-secrets
-                  key: resend-api-key
             - name: EMAILJS_SERVICE_ID
               valueFrom:
                 secretKeyRef:
@@ -76,11 +66,6 @@ spec:
                 secretKeyRef:
                   name: sistema-fardos-secrets
                   key: emailjs-private-key
-            - name: MAIL_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: sistema-fardos-secrets
-                  key: mail-password
             - name: FRONTEND_URL
               valueFrom:
                 configMapKeyRef:
@@ -91,26 +76,6 @@ spec:
                 configMapKeyRef:
                   name: sistema-fardos-config
                   key: password-reset-base-url
-            - name: MAIL_HOST
-              valueFrom:
-                configMapKeyRef:
-                  name: sistema-fardos-config
-                  key: mail-host
-            - name: MAIL_PORT
-              valueFrom:
-                configMapKeyRef:
-                  name: sistema-fardos-config
-                  key: mail-port
-            - name: MAIL_USER
-              valueFrom:
-                secretKeyRef:
-                  name: sistema-fardos-secrets
-                  key: mail-user
-            - name: MAIL_FROM
-              valueFrom:
-                configMapKeyRef:
-                  name: sistema-fardos-config
-                  key: mail-from
           readinessProbe:
             httpGet:
               path: /api/health
@@ -130,4 +95,3 @@ spec:
             limits:
               cpu: 500m
               memory: 512Mi
-
