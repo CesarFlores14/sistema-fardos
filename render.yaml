@@ -26,8 +26,6 @@ services:
         sync: false
       - key: HCAPTCHA_SITE_KEY
         sync: false
-      - key: RESEND_API_KEY
-        sync: false
       - key: EMAILJS_SERVICE_ID
         sync: false
       - key: EMAILJS_TEMPLATE_ID
@@ -35,8 +33,6 @@ services:
       - key: EMAILJS_PUBLIC_KEY
         sync: false
       - key: EMAILJS_PRIVATE_KEY
-        sync: false
-      - key: MAIL_FROM
         sync: false
       - key: PASSWORD_RESET_BASE_URL
         sync: false
