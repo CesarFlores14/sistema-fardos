@@ -28,7 +28,7 @@ Usa una rama separada para desarrollo y otra para producción. `DATABASE_URL` de
 
 ### Render
 
-`render.yaml` prepara el servicio NestJS desde `backend/`. En el asistente de Render, define las variables privadas que aparecen como `sync: false`; `FRONTEND_URL` debe ser el dominio final de Vercel. El comando de inicio aplica las migraciones pendientes antes de abrir la API (útil en el plan gratuito, donde el pre-deploy command no está disponible).
+`render.yaml` prepara el servicio NestJS desde `backend/`. En el asistente de Render, define las variables privadas que aparecen como `sync: false`; `FRONTEND_URL` debe ser el dominio final de Vercel. Configura `BOOTSTRAP_ADMIN_PASSWORD` con una contraseña fuerte para crear el administrador `cesarflorescorreo@gmail.com`. El comando de inicio aplica las migraciones pendientes y crea el administrador una sola vez antes de abrir la API (útil en el plan gratuito, donde el pre-deploy command no está disponible).
 
 ### Vercel
 
@@ -56,4 +56,3 @@ En EmailJS conecta Gmail en **Email Services**, crea una plantilla y usa estos c
 ## Requisitos pendientes de cuentas externas
 
 Para habilitar el inicio real hace falta crear un sitio hCaptcha y configurar su clave pública y secreta. Para correo en Render gratis, conecta Gmail en EmailJS y configura una plantilla y sus claves; Render bloquea SMTP saliente en puertos 25, 465 y 587. Para publicar se necesitan cuentas de GitHub, Render y Vercel y sus variables de entorno.
-

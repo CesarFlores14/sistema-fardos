@@ -4,7 +4,7 @@ services:
     runtime: node
     rootDir: backend
     buildCommand: npm ci && npm run build
-    startCommand: npm run migration:run:prod && npm run start:prod
+    startCommand: npm run migration:run:prod && npm run seed:admin:prod && npm run start:prod
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
@@ -17,6 +17,10 @@ services:
         sync: false
       - key: JWT_SECRET
         generateValue: true
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        value: cesarflorescorreo@gmail.com
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
       - key: HCAPTCHA_SECRET_KEY
         sync: false
       - key: HCAPTCHA_SITE_KEY
@@ -37,4 +41,3 @@ services:
         sync: false
       - key: TRUST_PROXY_HOPS
         value: "1"
-

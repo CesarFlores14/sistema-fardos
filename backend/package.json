@@ -12,7 +12,8 @@
     "migration:run": "typeorm-ts-node-commonjs migration:run -d src/database/data-source.ts",
     "migration:run:prod": "typeorm migration:run -d dist/database/data-source.js",
     "migration:revert": "typeorm-ts-node-commonjs migration:revert -d src/database/data-source.ts",
-    "seed:admin": "ts-node -r dotenv/config src/seeds/admin.seed.ts"
+    "seed:admin": "ts-node -r dotenv/config src/seeds/admin.seed.ts",
+    "seed:admin:prod": "node dist/seeds/admin.seed.js"
   },
   "engines": {
     "node": ">=20"
@@ -50,4 +51,3 @@
     "argon2@0.41.1": true
   }
 }
-
