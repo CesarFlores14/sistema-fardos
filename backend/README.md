@@ -25,3 +25,32 @@ Las claves hCaptcha y de EmailJS solo van en variables privadas del backend. Par
 - `/api/accesos`: bitácora para administradores.
 
 Revisa la especificación completa en Swagger. El comando de inicio de Render aplica las migraciones pendientes antes de arrancar la API mediante el `render.yaml` de la raíz del repositorio.
+
+## Docker Compose
+
+Requiere Docker Desktop abierto. En `backend/.env`, usa la rama Neon `dev-sistema-fardos` y completa `DATABASE_URL`, `MIGRATION_DATABASE_URL`, `JWT_SECRET`, `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_PASSWORD` y las claves de hCaptcha/EmailJS. No uses la base de producción para esta demostración.
+
+Desde la carpeta `backend`, ejecuta `docker compose up --build`. Compose compila la imagen y ejecuta, en orden, las migraciones, la creación idempotente del administrador inicial y la API. Comprueba `http://localhost:3000/api/health` y Swagger en `http://localhost:3000/api/docs`. Detén los contenedores con `Ctrl+C`; ejecuta `docker compose down` para quitarlos.
+
+## Kubernetes local
+
+Requiere Docker Desktop con Kubernetes habilitado y `kubectl` apuntando al clúster local. La imagen se publica en GHCR con cada cambio de `backend/`; espera a que la acción **Publicar imagen de la API** termine correctamente. En el primer uso, configura el paquete `sistema-fardos-api` como público en GitHub → Packages para que el clúster pueda descargarla.
+
+Desde `backend`, selecciona el contexto local de Kubernetes y crea el Secret usando el `.env` local (que nunca se sube):
+
+```powershell
+kubectl config current-context
+kubectl create secret generic sistema-fardos-secrets --from-env-file=.env --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f k8s/configmap.example.yaml
+kubectl delete job sistema-fardos-migrate sistema-fardos-seed-admin --ignore-not-found
+kubectl apply -f k8s/job-migrate.yaml
+kubectl wait --for=condition=complete job/sistema-fardos-migrate --timeout=180s
+kubectl apply -f k8s/job-seed-admin.yaml
+kubectl wait --for=condition=complete job/sistema-fardos-seed-admin --timeout=180s
+kubectl apply -f k8s/deployment.yaml
+kubectl apply -f k8s/service.yaml
+kubectl rollout status deployment/sistema-fardos-api
+kubectl port-forward service/sistema-fardos-api 3000:80
+```
+
+El `.env` debe apuntar a la rama Neon de desarrollo. En otra terminal, comprueba `http://localhost:3000/api/health` y `http://localhost:3000/api/docs`. `Ctrl+C` detiene el reenvío del puerto; `kubectl delete -f k8s/deployment.yaml -f k8s/service.yaml` elimina Deployment y Service. Para volver a ejecutar los Jobs, elimina los Jobs anteriores y aplícalos de nuevo.

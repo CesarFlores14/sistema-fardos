@@ -5,3 +5,4 @@ metadata:
 data:
   frontend-url: https://sistema-fardos-web.vercel.app
   password-reset-base-url: https://sistema-fardos-web.vercel.app/restablecer-contrasena
+  hcaptcha-site-key: "77be2cbe-fed4-47a2-9ea8-5ace2356b492"

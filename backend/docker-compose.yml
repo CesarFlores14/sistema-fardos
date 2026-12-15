@@ -1,6 +1,25 @@
 services:
+  migrate:
+    image: sistema-fardos-api:local
+    build: .
+    env_file:
+      - .env
+    command: ["npm", "run", "migration:run:prod"]
+    restart: "no"
+
+  seed-admin:
+    image: sistema-fardos-api:local
+    env_file:
+      - .env
+    command: ["npm", "run", "seed:admin:prod"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+
   api:
     build: .
+    image: sistema-fardos-api:local
     ports:
       - "3000:3000"
     env_file:
@@ -9,4 +28,7 @@ services:
       DATABASE_URL: ${DATABASE_URL}
       PORT: 3000
       FRONTEND_URL: http://localhost:5173
+    depends_on:
+      seed-admin:
+        condition: service_completed_successfully
     restart: unless-stopped

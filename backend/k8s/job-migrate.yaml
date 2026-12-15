@@ -18,4 +18,4 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: sistema-fardos-secrets
-                  key: migration-database-url
+                  key: MIGRATION_DATABASE_URL

@@ -50,11 +50,11 @@ En EmailJS conecta Gmail en **Email Services**, crea una plantilla y usa estos c
 
 ## Docker y Kubernetes
 
-Docker empaqueta la API NestJS en `backend/Dockerfile`. Desde `backend/`, ejecuta `docker compose up --build`; configura `backend/.env` previamente y comprueba `http://localhost:3000/api/health`. El proceso de base de datos usa Neon, no una base local dentro del contenedor.
+Docker empaqueta la API NestJS en `backend/Dockerfile`. Desde `backend/`, ejecuta `docker compose up --build`; Compose aplica migraciones, crea el administrador inicial si aún no existe y arranca la API. Comprueba `http://localhost:3000/api/health`. Para esta demostración, configura `backend/.env` con la rama Neon de desarrollo, nunca con la base de producción. Los pasos completos están en `backend/README.md`.
 
 El workflow `.github/workflows/publish-api-image.yml` construye la imagen del backend y la publica en GitHub Container Registry al actualizar `main`. En el primer uso, cambia la visibilidad del paquete `sistema-fardos-api` a público en GitHub → Packages para permitir descargas sin credenciales.
 
-Los manifiestos de ejemplo están en `backend/k8s/`. Con un clúster Kubernetes y `kubectl` configurados, crea un Secret con las mismas claves del archivo `backend/.env.example` que usa la API (sin `NODE_ENV`, `PORT` ni variables de administrador), ajusta el ConfigMap y dominio en `backend/k8s/`, ejecuta el Job de migración y luego aplica Deployment y Service. El clúster necesita salida HTTPS hacia Neon, hCaptcha y EmailJS.
+Los manifiestos están en `backend/k8s/` e incluyen Jobs separados para migración y creación del administrador, ConfigMap, Deployment y Service. Con Kubernetes habilitado en Docker Desktop y el paquete GHCR público, desde `backend/` crea el Secret desde tu `.env` local, aplica ConfigMap, espera a que terminen los Jobs y aplica Deployment y Service. Luego usa `kubectl port-forward` para abrir la API localmente. Los pasos exactos están en `backend/README.md`; usa la rama Neon de desarrollo para la demostración. El clúster necesita salida HTTPS hacia Neon, hCaptcha y EmailJS.
 
 ## Publicación actual
 

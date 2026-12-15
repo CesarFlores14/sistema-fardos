@@ -15,7 +15,7 @@ spec:
       containers:
         - name: api
           image: ghcr.io/cesarflores14/sistema-fardos-api:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 3000
@@ -30,42 +30,47 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: sistema-fardos-secrets
-                  key: database-url
+                  key: DATABASE_URL
             - name: MIGRATION_DATABASE_URL
               valueFrom:
                 secretKeyRef:
                   name: sistema-fardos-secrets
-                  key: migration-database-url
+                  key: MIGRATION_DATABASE_URL
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
                   name: sistema-fardos-secrets
-                  key: jwt-secret
+                  key: JWT_SECRET
             - name: HCAPTCHA_SECRET_KEY
               valueFrom:
                 secretKeyRef:
                   name: sistema-fardos-secrets
-                  key: hcaptcha-secret-key
+                  key: HCAPTCHA_SECRET_KEY
+            - name: HCAPTCHA_SITE_KEY
+              valueFrom:
+                configMapKeyRef:
+                  name: sistema-fardos-config
+                  key: hcaptcha-site-key
             - name: EMAILJS_SERVICE_ID
               valueFrom:
                 secretKeyRef:
                   name: sistema-fardos-secrets
-                  key: emailjs-service-id
+                  key: EMAILJS_SERVICE_ID
             - name: EMAILJS_TEMPLATE_ID
               valueFrom:
                 secretKeyRef:
                   name: sistema-fardos-secrets
-                  key: emailjs-template-id
+                  key: EMAILJS_TEMPLATE_ID
             - name: EMAILJS_PUBLIC_KEY
               valueFrom:
                 secretKeyRef:
                   name: sistema-fardos-secrets
-                  key: emailjs-public-key
+                  key: EMAILJS_PUBLIC_KEY
             - name: EMAILJS_PRIVATE_KEY
               valueFrom:
                 secretKeyRef:
                   name: sistema-fardos-secrets
-                  key: emailjs-private-key
+                  key: EMAILJS_PRIVATE_KEY
             - name: FRONTEND_URL
               valueFrom:
                 configMapKeyRef:

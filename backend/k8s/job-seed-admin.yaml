@@ -1,0 +1,31 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: sistema-fardos-seed-admin
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: seed-admin
+          image: ghcr.io/cesarflores14/sistema-fardos-api:latest
+          command: ["npm", "run", "seed:admin:prod"]
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: sistema-fardos-secrets
+                  key: DATABASE_URL
+            - name: BOOTSTRAP_ADMIN_EMAIL
+              valueFrom:
+                secretKeyRef:
+                  name: sistema-fardos-secrets
+                  key: BOOTSTRAP_ADMIN_EMAIL
+            - name: BOOTSTRAP_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: sistema-fardos-secrets
+                  key: BOOTSTRAP_ADMIN_PASSWORD
