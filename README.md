@@ -32,7 +32,7 @@ Usa una rama separada para desarrollo y otra para producción. `DATABASE_URL` de
 
 ### Vercel
 
-En Vercel importa `CesarFlores14/sistema-fardos` y selecciona `frontend` como directorio raíz. Comando de build: `npm run build`; salida: `dist`. Variables públicas: `VITE_API_URL=https://<servicio-render>/api` y `VITE_HCAPTCHA_SITE_KEY=<clave-pública>`. `frontend/vercel.json` activa el fallback de rutas de React. El repositorio `sistema-fardos-web` creado por Vercel solo contiene un commit inicial; no es el repositorio fuente del proyecto.
+Vercel está conectado a `CesarFlores14/sistema-fardos`. El archivo raíz `vercel.json` instala dependencias dentro de `frontend`, compila React y publica `frontend/dist`, con fallback de rutas. Variables públicas: `VITE_API_URL=https://<servicio-render>/api` y `VITE_HCAPTCHA_SITE_KEY=<clave-pública>`. El repositorio `sistema-fardos-web` solo contenía un commit inicial y ya no es la fuente del proyecto.
 
 ### Correo de recuperación con Gmail
 
